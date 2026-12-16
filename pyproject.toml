@@ -1,9 +1,16 @@
 [project]
 name = "python-sample"
 version = "0.1.0"
-description = "Add your description here"
+description = "Python の最小構成サンプル (uv・テスト・dotenv・型ヒント)"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "dotenv>=0.9.9",
+    "python-dotenv>=1.2.4",
 ]
+
+[project.scripts]
+python-sample = "python_sample.main:main"
+
+[build-system]
+requires = ["uv_build>=0.9.26,<0.10.0"]
+build-backend = "uv_build"

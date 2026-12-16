@@ -1,5 +1,5 @@
 import unittest
-from src.calculator import Calculator, calculate_average, calculate_factorial
+from python_sample.calculator import Calculator, calculate_average, calculate_factorial
 
 class TestCalculator(unittest.TestCase):
     
