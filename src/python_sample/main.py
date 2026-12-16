@@ -1,12 +1,26 @@
-#!/usr/bin/env python3
-from calculator import Calculator, calculate_average, calculate_factorial
-from utils.utils import is_prime, fibonacci, format_number, validate_number_range, find_max_min
-from dotenv import load_dotenv
 import os
 
+from dotenv import find_dotenv, load_dotenv
+
+from python_sample.calculator import Calculator, calculate_average, calculate_factorial
+from python_sample.utils.utils import (
+    fibonacci,
+    find_max_min,
+    format_number,
+    is_prime,
+    validate_number_range,
+)
+
+
 def load_env():
-    load_dotenv()
-    print("env:" + os.getenv("SAMPLE_TOKEN"))
+    # カレントディレクトリから親へ .env を探す (非 editable インストールでも読めるように)
+    load_dotenv(find_dotenv(usecwd=True))
+    token = os.getenv("SAMPLE_TOKEN")
+    if token is None:
+        print("env: SAMPLE_TOKEN が未設定です (.env.example を .env にコピーしてください)")
+    else:
+        print(f"env: {token}")
+
 
 def main():
     print("=== Python Sample プログラム ===")
